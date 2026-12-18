@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="DelPay — One Platform. Every Payment. Simulasi platform pembayaran digital (UAS Pemrograman Web 2).">
+  <meta name="theme-color" content="#064E4A">
+  <title>DelPay — Smart Digital Payment</title>
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css?v=9">
+  <link rel="stylesheet" href="css/components.css?v=9">
+  <link rel="stylesheet" href="css/responsive.css?v=9">
+</head>
+<body>
+  <div class="app" id="app">
+    <!-- Sidebar (desktop) -->
+    <aside class="sidebar" aria-label="Navigasi utama">
+      <a href="#/" class="sidebar__brand" aria-label="DelPay Beranda">
+        <img src="assets/logo-delpay-trim.png" alt="DelPay Smart Digital Payment" class="brand-logo">
+      </a>
+      <nav class="sidebar__nav" id="sidebar-nav"></nav>
+      <div class="sidebar__footer">
+        <div class="sidebar__tagline">One Platform. Every Payment.</div>
+        <button type="button" class="btn btn--ghost btn--sm btn--block" data-action="reset-data">
+          <span data-icon="rotate-ccw"></span> Reset Data Simulasi
+        </button>
+      </div>
+    </aside>
+
+    <div class="main">
+      <header class="topbar" id="topbar"></header>
+      <main class="view" id="view" tabindex="-1"></main>
+      <footer class="site-footer">
+        © <span data-year>2026</span> DelPay — Aplikasi simulasi untuk UAS Pemrograman Web 2. Tidak terhubung ke bank atau payment gateway mana pun.
+      </footer>
+    </div>
+
+    <!-- Bottom navigation (mobile & tablet) -->
+    <nav class="bottom-nav" id="bottom-nav" aria-label="Navigasi bawah"></nav>
+  </div>
+
+  <div class="toast-root" id="toast-root" aria-live="polite"></div>
+  <div class="overlay-root" id="overlay-root"></div>
+
+  <!-- Urutan pemuatan penting: utilitas & data dulu, lalu modul fitur, terakhir app.js -->
+  <script src="js/utils.js?v=9"></script>
+  <script src="js/icons.js?v=9"></script>
+  <script src="js/data.js?v=9"></script>
+  <script src="js/storage.js?v=9"></script>
+  <script src="js/ui.js?v=9"></script>
+  <script src="js/router.js?v=9"></script>
+  <script src="js/dashboard.js?v=9"></script>
+  <script src="js/bills.js?v=9"></script>
+  <script src="js/education.js?v=9"></script>
+  <script src="js/topup.js?v=9"></script>
+  <script src="js/payment.js?v=9"></script>
+  <script src="js/transactions.js?v=9"></script>
+  <script src="js/app.js?v=9"></script>
+</body>
+</html>

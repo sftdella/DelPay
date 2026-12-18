@@ -1,0 +1,203 @@
+/* =========================================================
+   DelPay — Responsive (mobile-first) & print
+   Mobile  : < 768px  (desain referensi 390px)
+   Tablet  : ≥ 768px
+   Desktop : ≥ 1024px (sidebar kiri + header atas)
+   ========================================================= */
+
+/* ---------- Small phones ---------- */
+@media (max-width: 359px) {
+  :root { --gap-page: 12px; }
+  .page-title { font-size: 24px; }
+  .balance-card__amount { font-size: 28px; }
+  .grid-3 { gap: 8px; }
+  .total-box__value, .total-line__value { font-size: 19px; }
+  .steps__item { font-size: 12px; }
+}
+
+.desktop-only { display: none; }
+@media (min-width: 1024px) { .desktop-only { display: block; } }
+
+/* ---------- Dashboard layout (mobile default) ---------- */
+.dash-grid { display: grid; gap: 20px; }
+.dash-grid > * { min-width: 0; }
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.category-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.provider-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.nominal-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.bank-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.stat-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.filter-grid { display: grid; gap: 10px; }
+.history-top { display: grid; gap: 14px; }
+.txn-list { display: grid; gap: 14px; }
+
+/* =========================================================
+   Tablet
+   ========================================================= */
+@media (min-width: 768px) {
+  :root { --gap-page: 24px; }
+
+  .view { padding-top: 32px; }
+  .services-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .category-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .provider-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .nominal-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .bank-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .filter-grid { grid-template-columns: 1fr 1fr; }
+
+  /* Tablet: saldo | ringkasan, layanan penuh, promo | info, transaksi terbaru penuh */
+  .dash-grid { grid-template-columns: 1fr 1fr; }
+  .dash-services, .dash-recent { grid-column: 1 / -1; }
+  .dash-recent { order: 1; }
+
+  .state__actions--row { grid-template-columns: 1fr 1fr; }
+  .card { padding: 24px; }
+  .card--flush { padding: 0; }
+}
+
+/* =========================================================
+   Desktop
+   ========================================================= */
+@media (min-width: 1024px) {
+  :root { --topbar-h: 72px; }
+
+  .sidebar {
+    position: fixed;
+    inset: 0 auto 0 0;
+    z-index: 50;
+    width: var(--sidebar-w);
+    display: flex;
+    flex-direction: column;
+    padding: 24px 16px;
+    background: #fff;
+    border-right: 1px solid var(--c-border);
+  }
+  .sidebar__brand { display: block; padding: 4px 12px 24px; }
+  .sidebar__brand .brand-logo { height: 34px; width: auto; }
+  .sidebar__nav { display: grid; gap: 4px; }
+  .sidebar__section {
+    padding: 16px 12px 6px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: var(--c-text-3);
+  }
+  .sidebar__link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 12px;
+    border-radius: var(--r-md);
+    color: var(--c-text-2);
+    font-weight: 500;
+    transition: background .2s, color .2s;
+  }
+  .sidebar__link svg { width: 20px; height: 20px; }
+  .sidebar__link:hover { background: var(--c-muted-2); color: var(--c-text); }
+  .sidebar__link.is-active { background: var(--c-dark); color: #fff; font-weight: 600; }
+  .sidebar__footer { margin-top: auto; display: grid; gap: 12px; }
+  .sidebar__tagline {
+    padding: 14px;
+    border-radius: var(--r-md);
+    background: var(--c-mint);
+    color: var(--c-dark);
+    font-size: 13px;
+    font-weight: 600;
+    text-align: center;
+  }
+
+  .main { margin-left: var(--sidebar-w); padding-bottom: 0; }
+  .bottom-nav { display: none !important; }
+  .site-footer { display: block; }
+
+  .topbar { padding: 0 40px; gap: 16px; }
+  .topbar__brand { display: none; }
+  .topbar__title { font-size: 20px; }
+  .topbar__logo-right { display: none; }
+  .topbar__title--desktop { display: block; flex: 0 1 auto; }
+  .topbar__actions--desktop { display: flex; margin-left: auto; }
+  .topbar__user-text { display: block; }
+  .topbar__user-name { font-size: 14px; font-weight: 600; line-height: 1.2; }
+  .topbar__user-sub { font-size: 12px; color: var(--c-text-2); }
+  .icon-btn { width: 40px; height: 40px; }
+  .avatar { width: 40px; height: 40px; }
+
+  .view {
+    max-width: 1180px;
+    padding: 32px 40px 40px;
+  }
+  .view--narrow { max-width: 760px; }
+
+  .toast-root { bottom: 24px; }
+  .popover { right: 40px; }
+
+  /* Dashboard: 3 kolom */
+  .dash-grid { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 24px; }
+  .dash-recent { order: 0; }
+  .dash-balance { grid-column: span 7; }
+  .dash-summary { grid-column: span 5; }
+  .dash-services { grid-column: span 12; }
+  .dash-promo { grid-column: span 5; }
+  .dash-recent { grid-column: span 7; grid-row: span 2; }
+  .dash-info { grid-column: span 5; }
+  .dash-balance .balance-card { height: 100%; display: flex; flex-direction: column; }
+  .dash-balance .balance-card__actions { margin-top: auto; padding-top: 20px; max-width: 420px; }
+  .dash-summary .card { height: 100%; }
+
+  .services-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; }
+  .service-tile { padding: 22px 12px 18px; }
+
+  /* Form + hasil berdampingan */
+  .layout-split {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 24px;
+    align-items: start;
+  }
+  .layout-split--wide-left { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); }
+  .layout-split__aside { position: sticky; top: calc(var(--topbar-h) + 24px); }
+
+  .nominal-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .history-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: stretch; }
+  .history-top .filter-grid { align-content: center; }
+  .txn-list { grid-template-columns: 1fr 1fr; gap: 16px; }
+  .txn-list .txn-card { display: flex; flex-direction: column; }
+  .txn-list .txn-card__actions { margin-top: auto; }
+  .txn-list .txn-card__top { margin-bottom: 14px; }
+
+  .page-title { font-size: 30px; }
+}
+
+@media (min-width: 1280px) {
+  .provider-grid { gap: 12px; }
+  .nominal-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+/* =========================================================
+   Print — hanya struk yang dicetak
+   ========================================================= */
+@media print {
+  @page { size: A5 portrait; margin: 12mm; }
+
+  body { background: #fff; font-size: 12pt; }
+  .sidebar, .topbar, .bottom-nav, .site-footer, .toast-root, .overlay-root,
+  .no-print, .steps { display: none !important; }
+
+  .main { margin: 0 !important; padding: 0 !important; min-height: 0; }
+  .view { max-width: none; padding: 0; }
+  .view > *:not(.print-area) { display: none !important; }
+  .print-area {
+    display: block !important;
+    border: 1px solid #cfd8d4 !important;
+    box-shadow: none !important;
+    border-radius: 12px;
+    break-inside: avoid;
+  }
+  .print-area * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .receipt__total { background: #F1F5F3 !important; }
+}
